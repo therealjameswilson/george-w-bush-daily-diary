@@ -1,0 +1,49 @@
+GEORGE W. BUSH DAILY DIARY    |    CLOSED-SYSTEM EDITION    |    v1.0
+
+Extract the entire ZIP into a new folder. Open index.html at the top level.
+Keep the ZIP intact for recovery. No installation, account, server, network,
+Python or AI is required for reading. Allow 2 GB for the extracted files.
+
+A QUICK TEST
+
+1. Open January 20, 2001. The PDF has four scan pages and a provenance sheet.
+   Copy the source note. If clipboard access is restricted, select the text
+   beginning with “Source” and copy it with the keyboard.
+2. Search for Cheney. Open September 11, 2001. The first of 13 matches should
+   be highlighted in yellow on page 2. The arrows beside the match count move
+   between hits. The PDF and copied note remain unmarked.
+3. January 7, 2009 has withdrawal material only. January 20, 2009 includes an
+   addendum. Dates without a digitized folder have no PDF or citation.
+
+If local scripts are blocked, open BROWSE.html. Choose a month, or use Find
+(Ctrl+F or Command+F) and a date such as 2001-09-11. Open the original folder
+or the dated PDF using the local links. For a text-only alternative, consult
+provenance.csv and recovery/search.txt. Search text is imperfect machine output.
+Read the scans before quoting. The 513 unmodified source PDFs are in originals/.
+The 606 dated reading copies are in pdf/YYYY/. Some use higher contrast.
+See recovery/FORMAT.txt for editorial decisions and file details.
+
+VERIFY OR RESTORE
+
+Open CHECK.html and select the extracted folder to verify its files locally.
+To check the transfer before extracting, compare the ZIP digest with the supplied
+.sha256 file. Use Get-FileHash -Algorithm SHA256 on Windows, shasum -a 256 on
+macOS or sha256sum on Linux, followed by the name of the ZIP.
+
+The simplest restoration is to extract the original ZIP to a fresh directory.
+For exact reconstruction without that ZIP, retain originals/, recovery/ and
+SHA256SUMS.txt in the same parent directory. An optional Python 3.8+ utility
+uses only the standard library. In the directory containing SHA256SUMS.txt run
+
+Windows      py -3 recovery/reconstruct.py verify
+macOS/Linux  python3 recovery/reconstruct.py verify
+
+To rebuild into a new sibling directory with 2 GB free, run
+
+Windows      py -3 recovery/reconstruct.py rebuild ../Bush-Diary-Restored
+macOS/Linux  python3 recovery/reconstruct.py rebuild ../Bush-Diary-Restored
+
+The rebuild checks the inputs, recreates all dated PDFs, site files and indexes
+and compares the complete manifest. It refuses to overwrite an existing folder.
+Open the restored index.html after the manifests match. Restore damaged inputs
+from the preserved ZIP. CHATGPT-5.4.txt is optional help for a local model.

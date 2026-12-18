@@ -1,0 +1,54 @@
+George W. Bush Daily Diary    |    File formats and editorial method    |    v1.0
+
+The release covers the Presidential Daily Diary series, National Archives
+Identifier 6921688 in GWB-SCH, Records of the Office of Appointments and Scheduling.
+Its 516 file descriptions include 513 digital objects and three additional
+descriptions for dates already covered. The series does not supply every day.
+
+The folder array in recovery/folders.json gives the original file name, SHA-256
+hash, NARA file-unit number (naid), catalog folder title, release box (cf), FOIA
+tracking number, PDF address, byte size and page count. The contrast flag marks
+the batch of reading copies prepared with high-contrast conversion. The original
+folder files are preserved as retrieved. Check originals for faint marks,
+administrative sheets, restrictions and any classification or handling markings.
+
+Each line in recovery/days.jsonl is a UTF-8 JSON record. The one-based i field
+selects the folder. Zero indicates a gap. The pages array lists one-based physical
+PDF pages in source order. The range field displays them. The types string marks
+searchable diary and appendix pages with D and supporting material with M.
+The kind, note and source fields control the final description. A withdrawal
+reference describes only the administrative evidence. ref identifies a related
+catalog entry where applicable. filename, size and sha describe the dated PDF.
+The printed page count in a document can differ from the original PDF locator.
+provenance.csv includes these references and both PDF checksums.
+
+Folder-level FOIA markers and lists of redactions remain in the originals.
+Daily extracts retain individual withdrawal sheets, appendices and related
+archivist memoranda. January 1 and 9, 2009 include two versions. Both markers
+for January 17 are grouped together, including the one filed after January 18.
+The catalog and marker for January 1–10, 2009 list different releases. The CSV
+follows the catalog. Dates in June and July 2007 with material copied from
+the backup series and the misdated July 30, 2008 appendix are flagged.
+
+For April 3, 2003, the catalog describes the diary under NAID 36601594 but links
+to a subject file. NAID 36601592 holds the diary PDF, confirmed by the folder
+marker and dated headers. That diary PDF replaces the unrelated subject file
+in originals/. Both identifiers are retained. Three additional descriptions
+without digital objects (193655007, 193655009 and 193655010) appear as related
+records beside their digitized counterparts.
+
+The search index was generated locally from the visible pages with Apple Vision.
+recovery/excerpts.js contains recognized text in calendar order. recovery/search.txt
+contains one ISO date and the corresponding text per line separated by a tab.
+Monthly positions scripts hold pairs of page numbers and base64 arrays. Each
+six-byte record packs four 12-bit big-endian fractions, left, top, right and
+bottom relative to the page, scaled by 4095. Matches are approximate. OCR can
+misread words and column order and is not an authoritative transcription.
+
+For local viewing, recovery/days/YYYY-MM-DD.js stores the exact dated PDF including
+the provenance sheet as base64 between the assignment prefix and the final quote.
+The reconstruction tool decodes these bytes without executing the scripts, checks
+the hash and saves the result. It regenerates the plain index, viewer, CSV and
+manifest from saved assets. No new OCR, network requests or PDF libraries are
+needed. SHA256SUMS.txt covers every distributed file except itself. CHECK.html
+checks the remaining site, recovery and PDF files and excludes its own contents.

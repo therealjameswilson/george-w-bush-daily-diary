@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>George W. Bush Daily Diary | Presidential Records</title>
+<meta name="description" content="Browse President George W. Bush’s daily schedules, telephone calls, meetings and travel. Copy FRUS source notes and download individual dates from the George W. Bush Presidential Library.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+
+<script defer src="records.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="./index.html"><img src="mark.svg" alt="">Presidential Records</a>
+<nav><a href="#about" class="about" aria-label="About the collection"><span data-icon="info"></span>About<span class="wide"> the collection</span></a>
+<a href="#download" class="btn" id="download" aria-label="Download project"><span data-icon="download"></span><span>Download<span class="wide"> project</span></span></a></nav></div></header>
+<div id="browse">
+<section class="hero"><div class="wrap">
+<div class="over">2001 <i></i> 2009</div>
+<h1>George W. Bush<br>Daily Diary</h1>
+<div class="facts"><span><b data-icon="book"></b>606 dates</span><span><b data-icon="folder"></b>513 folder PDFs</span><span><b data-icon="archive"></b>14 FOIA releases</span></div>
+</div></section>
+<main class="wrap listing" id="entries">
+<div class="tools">
+<h2>Diary entries</h2>
+<div class="fields">
+<label class="search"><b data-icon="search"></b><input type="search" id="query" aria-label="Search all dates, names or keywords" placeholder="Search dates, names, or keywords"></label>
+<label class="select"><b data-icon="calendar"></b><select id="year" aria-label="Year"><option value="">All years</option></select><b data-icon="down"></b></label>
+<label class="select"><select id="month" aria-label="Month"><option value="">All months</option></select><b data-icon="down"></b></label>
+</div></div>
+<div class="summary"><span id="status" role="status"></span><label><input type="checkbox" id="gaps"> Show missing dates</label></div>
+<div class="table"><div class="thead"><div>Diary date</div><div>FRUS provenance</div><div>Document</div></div>
+<div id="list"></div></div>
+<div class="pager" id="pager"></div>
+</main></div>
+<main class="wrap" id="detail" hidden></main>
+<footer><div class="wrap"><a href="#about">Collection &amp; source notes</a><a download href="provenance.csv"><span data-icon="download"></span>Provenance CSV</a></div></footer>
+<dialog id="aboutDialog"><button class="close" aria-label="Close" data-icon="x"></button>
+<h2>About the collection</h2>
+<p>This independent research guide covers the digitized files in the George W. Bush Presidential Library’s Presidential Daily Diary series. The Office of Appointments and Scheduling recorded the President’s activities, meetings, telephone calls and travel.</p>
+<h3>Coverage</h3>
+<p>The series spans January 20, 2001 through January 20, 2009. Its 513 online folders cover 606 dates, including 589 diary entries and 17 dates with withdrawal material only. Three additional catalog descriptions repeat dates available in those folders. Select “Show missing dates” to see dates without a digitized folder in this series.</p>
+<h3>Finding a passage</h3>
+<p>Search for a date, name, phrase, NAID or release number. Open a result to see the matching words in yellow. The arrows beside the match count move between occurrences. Machine reading can miss or misplace words. Check the scans before quoting.</p>
+<h3>Source notes</h3>
+<p>Copy the FRUS-style source note for a date. The box follows the catalog entry for its release. The reader lists the release number, catalog identifier and original pages separately. A withdrawal reference identifies the marker only.</p>
+<p>Daily PDFs retain associated appendices and individual withdrawal markers. Each ends with an added provenance sheet, excluded from the page count. Some scans are converted to high-contrast black and white for reading. Consult the original folder for color, administrative sheets, redactions and handling markings.</p>
+<p>The header is an AI-generated illustration. This project is independent of NARA and the Department of State.</p>
+<div class="links"><a href="https://www.georgewbushlibrary.gov/research/topic-guides/presidential-daily-diary" target="_blank" rel="noopener">Bush Library guide</a><a href="https://catalog.archives.gov/id/6921688" target="_blank" rel="noopener">National Archives Catalog</a></div></dialog>
+<dialog id="downloadDialog"><button class="close" aria-label="Close" data-icon="x"></button>
+<h2>Download the project</h2>
+<p>Both editions include the searchable reader, yellow highlights, 606 dated PDFs and a CSV of source notes. Extract the entire ZIP and open <strong>index.html</strong>.</p>
+<h3>Closed-system edition</h3>
+<p>Includes all 513 original folder PDFs, a plain index, checksums and offline recovery tools. Start with <strong>START-HERE.txt</strong>.</p>
+<a class="btn" id="start" href="https://github.com/therealjameswilson/george-w-bush-daily-diary/releases/download/v1.0/George-W-Bush-Daily-Diary-Closed-System.zip" download><span data-icon="download"></span>Download complete ZIP</a>
+<p><a href="https://github.com/therealjameswilson/george-w-bush-daily-diary/releases/download/v1.0/George-W-Bush-Daily-Diary-Closed-System.zip.sha256">ZIP checksum</a> · <a href="reconstruction/START-HERE.txt">Instructions</a> · <a href="reconstruction/CHATGPT-5.4.txt">ChatGPT 5.4 prompt</a></p>
+<h3>Smaller offline edition</h3>
+<p>Daily PDFs and search work offline. Original folder links require a connection.</p>
+<p><a href="https://github.com/therealjameswilson/george-w-bush-daily-diary/releases/download/v1.0/George-W-Bush-Daily-Diary.zip" download>Download smaller ZIP</a></p>
+<p><a href="provenance.csv" download>Download source notes (CSV)</a></p><p id="fileInfo" hidden></p></dialog>
+<div id="toast" role="status"></div>
+</body></html>
